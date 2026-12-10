@@ -24,12 +24,12 @@ class Atm:
         elif user_input=='2':
             #change pin
             self.change_pin()
-            pass
+            
         elif user_input=='3':
-            pass
+            self.check_balance()
             #check balance
         elif user_input=='4':
-            pass
+            self.withdraw()
             #withdraw
         else:
             exit()
@@ -37,7 +37,7 @@ class Atm:
     def create_pin(self):
         user_pin=input('enter your pin')
         self.pin=user_pin
-        user_balance=input('enter balance')
+        user_balance=int(input('enter balance'))
         self.balance=user_balance
         print("pin created successfully")
         self.menu()
@@ -52,6 +52,32 @@ class Atm:
             #
         else:
             print("cant change the pin")
+            
+    def check_balance(self):
+        user_pin=input("enter the pin")
+        if(user_pin==self.pin):
+            print("your balance is: ",self.balance)
+            self.menu()
+        else:
+            print("incorrect pin!")
+            self.menu()
+            
+            
+    def withdraw(self):
+        user_pin=input("enter the pin")
+        if user_pin==self.pin:
+            #allow
+            amt=int(input("enter the amount"))
+            if amt<=self.balance:
+                self.balance-=amt
+                print("withdrawl successfull balance is",self.balance)
+                self.menu()
+            else:
+                print("not enough money")
+        else:
+            print("incorrect pin!!")
+        self.menu()
+            
     
 
 
