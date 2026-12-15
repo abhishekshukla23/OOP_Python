@@ -9,11 +9,14 @@ class Phone:
         print("Buying a phone")
         
 class SmartPhone(Phone):
-    def __init__(self, os,ram):
-        self.os=os
-        self.ram=ram
-        print("Inside the SmartPhone constructor")
-        
+    # def __init__(self, os,ram):
+    #     self.os=os
+    #     self.ram=ram
+    #     print("Inside the SmartPhone constructor")
+    
+      def check(self):
+          print(self.__price) 
+         
         
         
 
